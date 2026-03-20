@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Sree Saptagiri Enterprises</title>
+  <meta name="description" content="Review your cart and place your order for premium Ayurvedic products from Sree Saptagiri Enterprises.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Sree Saptagiri Enterprises" class="nav-logo-img">
+        <span>Sree Saptagiri</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <button class="nav-cart" onclick="window.location.href='order.html'" style="pointer-events: none;">
+        <span class="cart-icon">🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge">0</span>
+      </button>
+      <button class="nav-hamburger" id="nav-hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Order Page -->
+  <section class="order-page">
+    <div class="container">
+      <div class="section-header fade-up" style="margin-bottom: var(--space-2xl);">
+        <div class="section-subtitle">Checkout</div>
+        <h2 class="section-title centered">Your Cart</h2>
+      </div>
+
+      <div class="order-grid">
+        <!-- Left Column -->
+        <div>
+          <!-- Cart Items -->
+          <div class="order-card fade-up">
+            <div class="order-card-header">
+              <span class="step-number">1</span>
+              <h3>Cart Items</h3>
+            </div>
+            <div class="order-card-body" id="cart-items-container">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Shipping Form -->
+          <div class="order-card fade-up delay-1" style="margin-top: var(--space-xl);">
+            <div class="order-card-header">
+              <span class="step-number">2</span>
+              <h3>Shipping Details</h3>
+            </div>
+            <div class="order-card-body">
+              <form id="shipping-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" class="form-control" placeholder="Enter your full name" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" class="form-control" placeholder="Enter phone number" required pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Address <span class="required">*</span></label>
+                  <textarea class="form-control" placeholder="House/Flat No., Street, Landmark" required></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>City <span class="required">*</span></label>
+                    <input type="text" class="form-control" placeholder="City" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Pincode <span class="required">*</span></label>
+                    <input type="text" class="form-control" placeholder="6-digit pincode" required pattern="[0-9]{6}" title="Please enter a valid 6-digit pincode">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Order Notes <span style="color: var(--text-muted); font-weight:400;">(Optional)</span></label>
+                  <textarea class="form-control" placeholder="Any special instructions for delivery..." style="min-height: 60px;"></textarea>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="form-group">
+                  <label>Payment Method <span class="required">*</span></label>
+                  <div class="payment-options">
+                    <label class="payment-option" id="payment-upi-label">
+                      <input type="radio" name="payment" value="upi" id="payment-upi" required>
+                      <div class="payment-option-card">
+                        <span class="payment-icon">📱</span>
+                        <div class="payment-info">
+                          <strong>UPI Payment</strong>
+                          <span>Pay via PhonePe, GPay, Paytm or any UPI app</span>
+                        </div>
+                      </div>
+                    </label>
+                    <label class="payment-option" id="payment-cod-label">
+                      <input type="radio" name="payment" value="cod" id="payment-cod">
+                      <div class="payment-option-card">
+                        <span class="payment-icon">💵</span>
+                        <div class="payment-info">
+                          <strong>Cash on Delivery</strong>
+                          <span>Pay in cash when your order arrives</span>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- UPI Details (shown when UPI is selected) -->
+                <div class="upi-details" id="upi-details" style="display:none;">
+                  <div class="upi-qr-box">
+                    <div class="upi-qr-icon">📲</div>
+                    <div class="upi-info">
+                      <div class="upi-id-label">UPI ID</div>
+                      <div class="upi-id-value">ssenterprises@upi</div>
+                      <div class="upi-note">Pay after clicking "Place Order" using any UPI app and share the screenshot via WhatsApp at <strong>8886338885</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Order Summary -->
+        <div class="order-card order-summary-card fade-up delay-2">
+          <div class="order-card-header">
+            <span class="step-number">3</span>
+            <h3>Order Summary</h3>
+          </div>
+          <div class="order-card-body" id="order-summary-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal">
+      <div class="modal-icon">🎉</div>
+      <h2>Order Placed Successfully!</h2>
+      <p>
+        Your order <strong class="order-id" style="color: var(--green-700);">SS00000000</strong> has been placed.<br>
+        Payment: <strong class="order-payment-method" style="color: var(--gold-600);">—</strong><br><br>
+        We will contact you at the provided phone number to confirm delivery.
+      </p>
+      <button class="btn btn-primary btn-lg" onclick="closeModal()" style="width: 100%;">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Sree Saptagiri</h3>
+          <p>Traditional & Ayurvedic Health for Life! Premium natural products handcrafted with ancient wisdom in Hyderabad, India.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="index.html#products">Products</a>
+          <a href="index.html#about">About Us</a>
+        </div>
+        <div class="footer-column">
+          <h4>Products</h4>
+          <a href="product.html?id=1">Face Pack Powder</a>
+          <a href="product.html?id=2">Shakti Protine Powder</a>
+          <a href="product.html?id=3">Panchayudh</a>
+        </div>
+        <div class="footer-column">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <span>Bagh Amberpet, Hyderabad - 13</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <span>8886338885</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">✉️</span>
+            <span>ssenterprises@gmail.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">💼</span>
+            <span>GST: 36AFWFS3492R1ZM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sree Saptagiri Enterprises. All rights reserved.</span>
+        <span>Made with ❤️ in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
